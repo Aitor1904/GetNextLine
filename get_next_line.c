@@ -6,31 +6,65 @@
 /*   By: ailopez <ailopez@student.42urduliz.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:12:10 by ailopez           #+#    #+#             */
-/*   Updated: 2026/11/25 13:56:47 by ailopez          ###   ########.fr       */
+/*   Updated: 2026/12/02 15:46:41 by ailopez          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*ft_find_nl(char *save)
+char	*ft_get_line(char *save)
 {
-	int		i;
+	char	*nl;
+	char	*line;
+	size_t	len;
+	size_t	i;
 
-	if (save == NULL)
+	if (!save)
 		return (NULL);
+	nl = ft_find_nl(save);
+	len = 0;
 	i = 0;
-	while (save[i] != '\0' && save[i] != '\n')
-		i++;
-	if (save[i] == '\n')
-		return (&save[i]);
+	if (nl)
+		len = nl - save + 1;
 	else
-		return (NULL);
+		len = gnl_strlen(save);
+	line = ft_calloc(len + 1, sizeof(char));
+	if (!line)
+		return (line);
+	while (i < len)
+	{
+		line[i] = save[i];
+		i++;
+	}
+	return (line);
 }
 
-char	*ft_get_line(char *line)
+char	*ft_clean(char *save)
 {
-	if (line == '\0')
+	char	*nl;
+	char	*line;
+	size_t	len;
+
+
+	if (!save)
 		return (NULL);
+	nl = ft_find_nl(save);
+	if (nl != '\n')
+		return (NULL);
+	if (nl[1] == '\0')
+	{
+		nl + 1;
+		free(save);
+		return (NULL);
+	}
+	if (nl[1] != '\0')
+		len = gnl_strlen(nl + 1);
+	else
+	{
+		free(save);
+		return (NULL);
+	}
+	line = ft_calloc(len + 1, sizeof(char));
 }
 
 char	*get_next_line(int fd)
